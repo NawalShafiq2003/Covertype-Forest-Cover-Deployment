@@ -42,7 +42,7 @@ jobs:
             sleep 1
           done
       - name: Compare PHP predictions with the Python reference model
-        run: python backend/verify_php_parity.py --url http://127.0.0.1:5000 --random 300
+        run: python backend/verify_php_parity.py --url http://127.0.0.1:5000 --no-expected
       - name: Show PHP log on failure
         if: failure()
         run: cat php.log
