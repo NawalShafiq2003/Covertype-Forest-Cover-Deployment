@@ -3,15 +3,15 @@
 > Replace every [BRACKET] with your real evidence. Do not claim more than the evidence shows.
 
 ## Architecture
-The system is a three-tier prototype: an Angular single-page UI, a Flask REST API
+The system is a three-tier prototype: an Angular single-page UI, a PHP REST API
 (`POST /predict`, `GET /health`), and a scikit-learn pipeline (recovered StandardScaler +
 Random Forest, 100 trees) packaged as `model_bundle.joblib`. The browser sends the 12 raw
-terrain inputs as JSON to `/api/predict`; nginx forwards the request to Flask, which validates
+terrain inputs as JSON to `/api/predict`; nginx forwards the request to the PHP backend, which validates
 it against the saved schema, applies the preprocessing, and returns the predicted cover type
 with class probabilities.
 
 ## Technologies
-Angular [VERSION] / Node 24, Flask, scikit-learn 1.9.1, Python 3.12, nginx, Docker Compose,
+Angular [VERSION] / Node 24, PHP 8.3 (Apache), scikit-learn 1.9.1 and Python 3.12 (offline training/export and reference checks only), nginx, Docker Compose,
 Git/GitHub, GitHub Actions.
 
 ## Container configuration
@@ -43,5 +43,5 @@ host configurable via HOST=0.0.0.0.]
 ## Limitations
 A green CI run shows that the tests pass and the images build and answer a request. It is not
 evidence of production readiness, public deployment, or continuous deployment. The GitHub
-Pages site hosts only the static UI; predictions require the Flask service. Reported accuracy
+Pages site hosts only the static UI; predictions require the PHP service. Reported accuracy
 (76.0%) is a property of the model evaluation, not of the pipeline.

@@ -1,11 +1,11 @@
 services:
   backend:
-    build: ./backend
+    build: ./backend-php
     container_name: covertype-backend
     ports:
       - "5000:5000"
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
+      test: ["CMD", "php", "-r", "exit(@file_get_contents('http://localhost:5000/health') === false ? 1 : 0);"]
       interval: 5s
       timeout: 3s
       retries: 10
